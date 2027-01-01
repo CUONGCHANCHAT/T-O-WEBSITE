@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<title>CƯỜNG AI CHINESE BUSINESS</title>
+<style>
+:root{--green:#173f35;--green2:#246653;--gold:#d6ad62;--bg:#f4f6f2;--card:#fff;--ink:#1e2925;--muted:#68766f;--line:#e1e8e2;--soft:#eaf1ec;--red:#a64b42}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#12392f,#28624e);color:white;padding:25px max(18px,calc((100% - 1120px)/2)) 22px}
+.brand{font-size:12px;letter-spacing:2px;color:#e6d3a7;font-weight:700}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}.hero h1{font-size:clamp(25px,4vw,38px);line-height:1.12;margin:9px 0}.hero p{margin:7px 0 0;color:#d7e4dc}.tag{border:1px solid #ffffff55;border-radius:99px;padding:7px 12px;font-size:12px}
+nav{display:flex;gap:6px;overflow:auto;padding:10px max(12px,calc((100% - 1120px)/2));background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:9px;white-space:nowrap;font-weight:650;cursor:pointer}nav button.active{background:var(--soft);color:var(--green)}
+main{max-width:1120px;margin:24px auto;padding:0 16px 50px}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 2px 8px #153b2a08}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
+h2{font-size:21px;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.stat{font-size:28px;font-weight:800;color:var(--green)}.progress{height:9px;border-radius:20px;background:#e8eee9;overflow:hidden}.progress>i{display:block;height:100%;background:#2c8060;width:0%;border-radius:20px;transition:width .2s}
+button,.btn{cursor:pointer}.primary{background:var(--green);color:white;border:0;border-radius:10px;padding:10px 15px;font-weight:700}.secondary{background:var(--soft);color:var(--green);border:1px solid #d6e4da;border-radius:10px;padding:9px 13px;font-weight:650}.danger{background:#fff0ed;color:var(--red);border:1px solid #f1d5cf;border-radius:9px;padding:8px 11px}
+input,select,textarea{font:inherit;padding:10px 11px;border:1px solid #d7e0d9;border-radius:9px;background:#fff;color:var(--ink);width:100%}label{font-size:13px;font-weight:650;display:block;margin:10px 0 5px}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.between{justify-content:space-between}.word{font-size:32px;font-weight:750;color:var(--green);line-height:1.2}.pinyin{font-size:17px;color:#9b7130;font-weight:650}.entry{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.sound{border:0;background:var(--soft);color:var(--green);border-radius:50%;width:38px;height:38px;font-size:17px;flex-shrink:0}.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:var(--soft);color:var(--green);font-size:11px;font-weight:700}.lesson{padding:14px;border:1px solid var(--line);border-radius:12px;margin:9px 0}.lesson.done{background:#f0f7f1;border-color:#c8dfce}.chatlog{height:310px;overflow:auto;background:#f8faf8;border:1px solid var(--line);border-radius:12px;padding:12px}.bubble{max-width:88%;padding:10px 12px;border-radius:12px;margin:8px 0;white-space:pre-wrap}.bot{background:#eaf1ec}.user{background:#dcebe4;margin-left:auto}.answer{display:block;padding:10px;border:1px solid var(--line);border-radius:9px;margin:7px 0;cursor:pointer}.answer input{width:auto;margin-right:8px}.correct{border-color:#65a77c;background:#eff8f1}.wrong{border-color:#d58c82;background:#fff3f1}.footer{font-size:12px;color:var(--muted);margin-top:22px}
+@media(max-width:760px){.span-8,.span-6,.span-4{grid-column:span 12}main{margin-top:16px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">DỰ ÁN HỌC TẬP CÁ NHÂN · 2027</div>
+ <div class="hero"><div><h1>CƯỜNG AI<br>CHINESE BUSINESS</h1><p>從零開始學中文 · Học tiếng Trung phồn thể để ứng dụng kinh doanh</p></div><div class="tag">繁體中文 · MANDARIN</div></div>
+</header>
+<nav id="nav">
+ <button class="active" data-view="home">Tổng quan</button><button data-view="dictionary">Từ điển</button><button data-view="lessons">Lộ trình</button><button data-view="conversation">Hội thoại AI</button><button data-view="quiz">Kiểm tra</button><button data-view="progress">Tiến độ</button>
+</nav>
+<main>
+<section class="view active" id="home">
+ <div class="grid">
+  <div class="card span-8"><span class="pill">MỤC TIÊU 12 THÁNG</span><h2 style="margin-top:12px">Học đều mỗi ngày, dùng được trong kinh doanh</h2><p class="muted">Lộ trình từ số 0: phát âm, từ vựng, hội thoại, mua bán, tìm nhà cung cấp và đàm phán thương mại.</p><div class="progress"><i id="homeBar"></i></div><p class="small" id="homeProgress">0/7 nhiệm vụ tuần đầu</p><button class="primary" onclick="show('lessons')">Tiếp tục học</button></div>
+  <div class="card span-4"><h3>Thống kê học tập</h3><div class="stat" id="daysStat">0</div><div class="muted">ngày có ghi nhận học</div><hr style="border:0;border-top:1px solid var(--line);margin:13px 0"><div class="stat" id="wordsStat">0</div><div class="muted">từ đã đánh dấu ghi nhớ</div></div>
+  <div class="card span-12"><h2>Bài học đang thực hiện</h2><div class="row between"><div><span class="pill">BÀI 01</span><h3 style="margin-top:9px">Chào hỏi và giới thiệu bản thân</h3><p class="muted">您好 · 我叫… · 我來自越南</p></div><button class="secondary" onclick="show('lessons')">Mở bài học</button></div></div>
+  <div class="card span-6"><h3>Học hôm nay</h3><p class="muted">Gợi ý 40 phút: 10 phút phát âm · 10 phút từ mới · 10 phút mẫu câu · 10 phút thực hành.</p><button class="secondary" onclick="markStudy()">Ghi nhận đã học hôm nay</button><p class="small" id="studyMsg"></p></div>
+  <div class="card span-6"><h3>Ghi chú quan trọng</h3><p class="muted">Pinyin là phiên âm Quan thoại, dùng được với chữ phồn thể. Ứng dụng ưu tiên chữ phồn thể; một số thuật ngữ thương mại có thể khác cách dùng giữa Đài Loan và Trung Quốc đại lục.</p></div>
+ </div>
+</section>
+<section class="view" id="dictionary">
+ <div class="card"><div class="row between"><div><h2>Từ điển phồn thể</h2><p class="muted">Tra chữ Hán, Pinyin hoặc nghĩa tiếng Việt.</p></div><span class="pill">繁體字</span></div><input id="searchWord" placeholder="Ví dụ: 謝謝, xièxie, cảm ơn..." oninput="renderDictionary()"><div id="dictionaryList"></div></div>
+</section>
+<section class="view" id="lessons">
+ <div class="grid"><div class="card span-12"><h2>Lộ trình 12 tháng</h2><p class="muted">Đánh dấu hoàn thành từng mốc. Tiến độ được lưu trên thiết bị này.</p><div id="lessonList"></div></div>
+ <div class="card span-12"><h2>Bài 01 · Chào hỏi và giới thiệu</h2>
+  <div class="lesson"><div class="word">您好！</div><div class="pinyin">Nín hǎo!</div><div>Xin chào (lịch sự).</div><button class="sound" onclick="speak('您好')">▶</button></div>
+  <div class="lesson"><div class="word">我叫強。</div><div class="pinyin">Wǒ jiào Qiáng.</div><div>Tôi tên là Cường. (強 là cách ghi âm minh họa; có thể giữ nguyên tên tiếng Việt khi giao dịch.)</div><button class="sound" onclick="speak('我叫強')">▶</button></div>
+  <div class="lesson"><div class="word">我來自越南。</div><div class="pinyin">Wǒ láizì Yuènán.</div><div>Tôi đến từ Việt Nam.</div><button class="sound" onclick="speak('我來自越南')">▶</button></div>
+  <div class="lesson"><div class="word">很高興認識您。</div><div class="pinyin">Hěn gāoxìng rènshi nín.</div><div>Rất vui được gặp ông/bà.</div><button class="sound" onclick="speak('很高興認識您')">▶</button></div>
+  <div class="lesson"><div class="word">請多多指教。</div><div class="pinyin">Qǐng duōduō zhǐjiào.</div><div>Mong được chỉ bảo, giúp đỡ.</div><button class="sound" onclick="speak('請多多指教')">▶</button></div>
+ </div></div>
+</section>
+<section class="view" id="conversation">
+ <div class="card"><h2>Phòng luyện hội thoại</h2><p class="muted">Luyện theo tình huống kinh doanh. Chế độ mẫu hoạt động ngay; muốn hội thoại AI tạo sinh, cần kết nối máy chủ AI an toàn.</p>
+ <label>Tình huống</label><select id="scenario"><option value="intro">Làm quen và giới thiệu</option><option value="price">Hỏi giá sản phẩm</option><option value="supplier">Tìm nhà cung cấp</option><option value="negotiate">Thương lượng giá</option></select>
+ <div class="chatlog" id="chatlog"><div class="bubble bot">您好！很高興認識您。請問您來自哪裡？<br><small>Xin chào! Rất vui được gặp bạn. Bạn đến từ đâu?</small></div></div>
+ <div class="row" style="margin-top:10px"><input id="chatInput" placeholder="Nhập câu trả lời bằng tiếng Trung..." onkeydown="if(event.key==='Enter')sendChat()"><button class="primary" onclick="sendChat()">Gửi</button></div>
+ <div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="secondary" onclick="speakLast()">🔊 Nghe câu tiếng Trung gần nhất</button><button class="secondary" onclick="resetChat()">Làm lại hội thoại</button></div>
+ <details style="margin-top:16px"><summary><b>Kết nối AI tạo sinh (tùy chọn)</b></summary><p class="small">Nhập URL máy chủ trung gian do ông chủ triển khai. Không dán API key trực tiếp vào ứng dụng hoặc trình duyệt.</p><label>API endpoint của máy chủ riêng</label><input id="apiEndpoint" placeholder="https://ten-mien-cua-ban/api/chinese-tutor"><button class="secondary" style="margin-top:9px" onclick="saveEndpoint()">Lưu endpoint</button><p class="small">Máy chủ cần nhận POST JSON {message, scenario, level, script} và trả JSON {reply, translation, correction}. Chưa có máy chủ thì ứng dụng dùng hội thoại mẫu.</p></details>
+ </div>
+</section>
+<section class="view" id="quiz">
+ <div class="card"><h2>Kiểm tra kiến thức</h2><p class="muted">5 câu hỏi nền tảng. Chọn đáp án rồi nộp bài để lưu kết quả.</p><div id="quizArea"></div><button class="primary" id="submitQuiz" onclick="gradeQuiz()">Nộp bài</button><div id="quizResult"></div></div>
+</section>
+<section class="view" id="progress">
+ <div class="grid"><div class="card span-4"><h3>Ngày học</h3><div class="stat" id="pDays">0</div></div><div class="card span-4"><h3>Từ đã nhớ</h3><div class="stat" id="pWords">0</div></div><div class="card span-4"><h3>Điểm gần nhất</h3><div class="stat" id="pScore">—</div></div><div class="card span-12"><h2>Nhật ký học tập</h2><div id="history"></div><button class="secondary" onclick="exportData()">Xuất dữ liệu tiến độ (.json)</button> <button class="danger" onclick="resetData()">Xóa dữ liệu trên thiết bị</button></div></div>
+</section>
+<div class="footer">CƯỜNG AI CHINESE BUSINESS · Bản chạy thử độc lập. Dữ liệu học tập lưu cục bộ trên trình duyệt của thiết bị.</div>
+</main>
+<script>
+const vocab=[
+['你','nǐ','bạn','Đại từ'],['您','nín','ngài, ông/bà (lịch sự)','Đại từ'],['好','hǎo','tốt','Tính từ'],['我','wǒ','tôi','Đại từ'],['叫','jiào','gọi là, tên là','Động từ'],['是','shì','là','Động từ'],['越南','Yuènán','Việt Nam','Địa danh'],['謝謝','xièxie','cảm ơn','Giao tiếp'],['再見','zàijiàn','tạm biệt','Giao tiếp'],['請問','qǐngwèn','xin hỏi','Lịch sự'],['多少','duōshǎo','bao nhiêu','Thương mại'],['錢','qián','tiền','Thương mại'],['價格','jiàgé','giá cả','Thương mại'],['人民幣','rénmínbì','nhân dân tệ','Tiền tệ'],['台幣','táibì','đô la Đài Loan','Tiền tệ'],['產品','chǎnpǐn','sản phẩm','Thương mại'],['供應商','gōngyìngshāng','nhà cung cấp','Thương mại'],['訂單','dìngdān','đơn hàng','Thương mại'],['數量','shùliàng','số lượng','Thương mại'],['品質','pǐnzhí','chất lượng','Thương mại']];
+const phases=['Nền tảng: Pinyin, thanh điệu, chào hỏi','Từ vựng và giao tiếp cơ bản','Tiếng Trung mua bán và hỏi giá','Tìm kiếm và đánh giá nhà cung cấp','Đàm phán thương mại và đơn hàng','Tiếng Trung kinh doanh trực tuyến','Thực hành hội thoại tổng hợp','Đánh giá cuối khóa và kế hoạch tiếp'];
+const tasks=['Hoàn thành bài 1: Chào hỏi và giới thiệu bản thân','Học thuộc 8 từ vựng đầu tiên','Luyện đọc 5 câu giao tiếp','Làm bài kiểm tra bài 1','Hoàn thành bài 2: Số đếm và tiền tệ','Luyện hội thoại mua bán đầu tiên','Ôn tập tuần đầu'];
+let data=JSON.parse(localStorage.getItem('cuongChinese')||'{}');data.studied=data.studied||[];data.learned=data.learned||[];data.completed=data.completed||[];data.scores=data.scores||[];data.history=data.history||[];data.endpoint=data.endpoint||'';
+function save(){localStorage.setItem('cuongChinese',JSON.stringify(data));updateStats()}
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='dictionary')renderDictionary();if(id==='lessons')renderLessons();if(id==='progress')renderProgress();if(id==='quiz')renderQuiz()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));
+function speak(t){if(!('speechSynthesis'in window)){alert('Trình duyệt này chưa hỗ trợ đọc văn bản.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=.82;let vs=speechSynthesis.getVoices();let v=vs.find(x=>x.lang==='zh-TW')||vs.find(x=>x.lang.startsWith('zh'));if(v)u.voice=v;speechSynthesis.speak(u)}
+function renderDictionary(){let q=(document.getElementById('searchWord').value||'').toLowerCase().trim();let arr=vocab.filter(v=>v.join(' ').toLowerCase().includes(q));document.getElementById('dictionaryList').innerHTML=arr.length?arr.map(v=>`<div class="entry"><div><div class="word">${v[0]}</div><div class="pinyin">${v[1]}</div><div>${v[2]} <span class="pill">${v[3]}</span></div></div><div style="display:flex;gap:7px;align-items:center"><button class="sound" onclick="speak('${v[0]}')">▶</button><button class="secondary" onclick="toggleLearned('${v[0]}')">${data.learned.includes(v[0])?'✓ Đã nhớ':'+ Ghi nhớ'}</button></div></div>`).join(''):'<p class="muted">Không tìm thấy từ phù hợp.</p>'}
+function toggleLearned(w){data.learned=data.learned.includes(w)?data.learned.filter(x=>x!==w):[...data.learned,w];save();renderDictionary()}
+function renderLessons(){document.getElementById('lessonList').innerHTML=phases.map((p,i)=>`<div class="lesson ${data.completed.includes(i)?'done':''}"><div class="row between"><div><b>Giai đoạn ${i+1}</b><div>${p}</div><small class="muted">${i===0?'Tháng 1':i===1?'Tháng 2–3':i===2?'Tháng 4–5':i===3?'Tháng 6–7':i===4?'Tháng 8–9':i===5?'Tháng 10':i===6?'Tháng 11':'Tháng 12'}</small></div><button class="secondary" onclick="togglePhase(${i})">${data.completed.includes(i)?'Đã hoàn thành':'Đánh dấu'}</button></div></div>`).join('')}
+function togglePhase(i){data.completed=data.completed.includes(i)?data.completed.filter(x=>x!==i):[...data.completed,i];save();renderLessons()}
+function markStudy(){let d=new Date().toISOString().slice(0,10);if(!data.studied.includes(d))data.studied.push(d);data.history.unshift({date:d,note:'Đã ghi nhận buổi học'});data.history=data.history.slice(0,100);save();document.getElementById('studyMsg').textContent='Đã lưu buổi học ngày '+d}
+function updateStats(){let n=data.studied.length,w=data.learned.length,s=data.scores.at(-1);['daysStat','pDays'].forEach(id=>document.getElementById(id).textContent=n);['wordsStat','pWords'].forEach(id=>document.getElementById(id).textContent=w);document.getElementById('pScore').textContent=s===undefined?'—':s+'%';let done=0;document.getElementById('homeBar').style.width=(done/tasks.length*100)+'%';document.getElementById('homeProgress').textContent=done+'/'+tasks.length+' nhiệm vụ tuần đầu';}
+function renderProgress(){document.getElementById('history').innerHTML=data.history.length?data.history.slice(0,20).map(x=>`<div class="entry"><b>${x.date}</b><span class="muted">${x.note}</span></div>`).join(''):'<p class="muted">Chưa có hoạt động. Hãy ghi nhận buổi học đầu tiên.</p>'}
+const qs=[['你好 có nghĩa là gì?',['Cảm ơn','Xin chào','Tạm biệt'],1,'你好 nghĩa là Xin chào.'],['我 có nghĩa là gì?',['Bạn','Tôi','Tên'],1,'我 nghĩa là Tôi.'],['越南 là tên nước nào?',['Trung Quốc','Đài Loan','Việt Nam'],2,'越南 là Việt Nam.'],['Câu “Tôi tên là…” là câu nào?',['我叫…','謝謝','再見'],0,'我叫… nghĩa là Tôi tên là…'],['謝謝 có nghĩa là gì?',['Xin hỏi','Cảm ơn','Tạm biệt'],1,'謝謝 nghĩa là Cảm ơn.']];
+function renderQuiz(){document.getElementById('quizResult').innerHTML='';document.getElementById('submitQuiz').disabled=false;document.getElementById('quizArea').innerHTML=qs.map((q,i)=>`<div class="lesson"><b>Câu ${i+1}. ${q[0]}</b>${q[1].map((a,j)=>`<label class="answer"><input type="radio" name="q${i}" value="${j}">${a}</label>`).join('')}</div>`).join('')}
+function gradeQuiz(){let score=0,missing=[];qs.forEach((q,i)=>{let el=document.querySelector(`input[name=q${i}]:checked`);if(!el){missing.push(i+1);return}if(+el.value===q[2])score++});if(missing.length){alert('Hãy trả lời câu: '+missing.join(', '));return}let pct=Math.round(score/qs.length*100);data.scores.push(pct);data.history.unshift({date:new Date().toISOString().slice(0,10),note:`Kiểm tra bài 1: ${score}/${qs.length} (${pct}%)`});save();document.getElementById('quizResult').innerHTML=`<div class="lesson"><div class="stat">${score}/${qs.length} · ${pct}%</div><p>${pct>=80?'Đạt yêu cầu. Hãy chuyển sang bài tiếp theo.':'Cần ôn lại từ vựng và mẫu câu trước khi học tiếp.'}</p>${qs.map((q,i)=>`<p>${i+1}. ${q[3]}</p>`).join('')}</div>`;document.getElementById('submitQuiz').disabled=true}
+let lastChinese='您好！很高興認識您。請問您來自哪裡？';
+const scripts={
+ intro:[['您好！很高興認識您。請問您來自哪裡？','Xin chào! Rất vui được gặp bạn. Bạn đến từ đâu?',['越南。','我來自越南。','我來自越南，很高興認識您。'],'我來自越南。 (Tôi đến từ Việt Nam.)'],['請問您叫什麼名字？','Xin hỏi bạn tên gì?',['我叫強。','謝謝。','再見。'],'我叫強。 (Tôi tên là Cường.)']],
+ price:[['您好，請問這個產品多少錢？','Xin chào, sản phẩm này giá bao nhiêu?',['多少錢？','我來自越南。','很高興。'],'請問這個產品多少錢？ (Sản phẩm này giá bao nhiêu?)'],['您需要多少個？','Bạn cần bao nhiêu chiếc?',['我需要一百個。','謝謝。','我是越南人。'],'我需要一百個。 (Tôi cần 100 chiếc.)']],
+ supplier:[['您好，請問您是供應商嗎？','Xin chào, xin hỏi bạn có phải nhà cung cấp không?',['是的，我們是供應商。','多少錢？','再見。'],'是的，我們是供應商。 (Đúng, chúng tôi là nhà cung cấp.)']],
+ negotiate:[['這個價格可以再便宜一點嗎？','Giá này có thể rẻ hơn một chút không?',['可以，請問您需要多少數量？','我叫強。','謝謝。'],'可以，請問您需要多少數量？ (Được, xin hỏi bạn cần số lượng bao nhiêu?)']]
+};
+let step=0;
+function resetChat(){step=0;let sc=document.getElementById('scenario').value;let first=scripts[sc][0];lastChinese=first[0];document.getElementById('chatlog').innerHTML=`<div class="bubble bot">${first[0]}<br><small>${first[1]}</small></div>`}
+async function sendChat(){let inp=document.getElementById('chatInput'),msg=inp.value.trim();if(!msg)return;inp.value='';let log=document.getElementById('chatlog');log.innerHTML+=`<div class="bubble user">${escapeHtml(msg)}</div>`;let endpoint=document.getElementById('apiEndpoint').value.trim()||data.endpoint;
+if(endpoint){try{let r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg,scenario:document.getElementById('scenario').value,level:'beginner',script:'traditional'})});if(!r.ok)throw Error('HTTP '+r.status);let j=await r.json();lastChinese=j.reply||'';log.innerHTML+=`<div class="bubble bot">${escapeHtml(j.reply||'')}<br><small>${escapeHtml(j.translation||'')}</small>${j.correction?'<br><small>Sửa câu: '+escapeHtml(j.correction)+'</small>':''}</div>`;log.scrollTop=log.scrollHeight;return}catch(e){log.innerHTML+=`<div class="bubble bot">Không kết nối được máy chủ AI (${escapeHtml(e.message)}). Ứng dụng chuyển sang hội thoại mẫu.</div>`}}
+let sc=document.getElementById('scenario').value,arr=scripts[sc],item=arr[Math.min(step,arr.length-1)];let matched=item[2].some(x=>msg.includes(x.slice(0,3)))||msg.length>2;let reply=matched?'很好！我們繼續。':'沒關係，請再試一次。';let trans=matched?'Rất tốt! Chúng ta tiếp tục.':'Không sao, hãy thử lại nhé.';lastChinese=reply;log.innerHTML+=`<div class="bubble bot">${reply}<br><small>${trans}</small><br><small>Gợi ý trả lời: ${item[3]}</small></div>`;step=Math.min(step+1,arr.length-1);log.scrollTop=log.scrollHeight}
+function speakLast(){speak(lastChinese)}
+function saveEndpoint(){data.endpoint=document.getElementById('apiEndpoint').value.trim();save();alert('Đã lưu địa chỉ máy chủ trên thiết bị.')}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cuong-ai-chinese-progress.json';a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm('Xóa toàn bộ tiến độ đã lưu trên thiết bị này?')){localStorage.removeItem('cuongChinese');location.reload()}}
+document.getElementById('apiEndpoint').value=data.endpoint||'';renderDictionary();renderLessons();renderQuiz();updateStats();
+</script>
+</body></html>
